@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tennis live scoreboard</title>
+<style>body{margin:0;background:#0B1F17;color:#eef5ef;font:16px system-ui,sans-serif}main{max-width:680px;margin:auto;padding:24px 16px}
+table{width:100%;border-collapse:collapse;margin-bottom:8px;text-align:center}td,th{padding:8px 4px;border-top:1px solid #2b4a3b}td:first-child,th:first-child{text-align:left}
+small,#status{color:#f4c542}a{color:#9fc3ae}</style></head><body><main><h1>Tennis live scoreboard</h1><p id="status" role="status">Loading</p><div id="list"></div>
+<p><a href="https://orbistats.com/sports/tennis.html">Powered by Orbistats tennis data</a></p></main><script>
+const el=(t,x)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;return n};
+async function refresh(){const status=document.getElementById('status');try{
+const {matches,demo,error}=await (await fetch('/api/matches')).json();
+status.textContent=error?`${error}. Showing the last known scores.`:demo?'Demo mode: these matches are made up.':matches.length?'Live feed':'No live tennis matches right now.';
+const list=document.getElementById('list');list.textContent='';
+for(const m of matches){list.append(el('small',m.league));const t=el('table');list.append(t);
+const h=t.insertRow();for(const x of ['Player',...m.sets.map(s=>'Set '+s.name),'Sets','Points'])h.append(el('th',x));
+for(const k of ['home','away']){const r=t.insertRow();for(const x of [m[k],...m.sets.map(s=>s[k]),m[k+'Sets'],m.points?.[k]])r.insertCell().textContent=x??'?'}
+for(const s of m.stats)list.append(el('div',`${s.name}: ${s.homeValue} | ${s.awayValue}`))}
+}catch{status.textContent='Cannot reach the local server.'}}
+refresh();setInterval(refresh,5000);
+</script></body></html>

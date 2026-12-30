@@ -1,0 +1,4 @@
+{"_note":"Synthetic data, fictional players","cursor":1,"messages":[{"id":1,"data":{"orbistatsId":"DEMO-T1","sport":"Tennis","dataType":"Livescore","live":true,"league":"Demo Open",
+"homeParticipantName":"A. Rivera","awayParticipantName":"M. Lindqvist","score":{"currentPeriodName":"2","totalHomeScore":1,"totalAwayScore":0,"seconds":-1,"statusDescription":"Game",
+"periods":[{"name":"1","homeScore":"6","awayScore":"4"},{"name":"2","homeScore":"3","awayScore":"2"},{"name":"Game","homeScore":"30","awayScore":"15"}],
+"totalStatistics":[{"name":"Ace","homeValue":"5","awayValue":"3"},{"name":"DoubleFault","homeValue":"1","awayValue":"2"}]}}}]}
